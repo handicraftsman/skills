@@ -34,6 +34,8 @@ Done when the tracker, its URL when it has one, and its repo tags are chosen.
    [one-line summary of where guild issues are tracked]. See `docs/agents/issue-tracker.md`.
    ```
 
+   On GitLab, end the `### Issue tracker` summary with: "Write merge request (MR) descriptions with the `pr` skill."
+
 4. For GitHub, GitLab or Forgejo, run `gh repo view`, `glab repo view` or `fj repo view` against the tracker's repo.
 
 Done when `docs/agents/issue-tracker.md` with its `## Repo tags` section and the `## Agent skills` block are written, and for GitHub, GitLab or Forgejo, the repo view prints the project. When it can't, the remote likely doesn't exist yet: keep the written files, and report that the tracker becomes reachable once the user creates it.

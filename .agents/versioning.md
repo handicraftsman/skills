@@ -35,9 +35,9 @@ Run `npm run version` (it consumes the changesets into `CHANGELOG.md` and syncs 
 
 ## Merging upstream
 
-Pull from `https://github.com/mattpocock/skills` (remote `upstream`) with a merge, never a rebase. Then:
+Pull from `https://github.com/mattpocock/skills` (remote `upstream`, set to `tagOpt --no-tags` so upstream's `v1.x` tags never land here) with a merge, never a rebase. Then:
 
 1. Keep this fork's side of `package.json` `version`, `.claude-plugin/plugin.json`, `.claude-plugin/marketplace.json`, `CHANGELOG.md` and `.changeset/config.json`. Upstream's bumps and changelog are not ours.
 2. Delete every `.changeset/*.md` the merge brought in, and write one changeset of ours summarising what the merge changed for users of this plugin, at the bump the rules above give.
-3. Re-apply this fork's renames to whatever upstream touched: `ask-matt` is `metaskills-help`, `setup-matt-pocock-skills` is `setup-work-repo`, the plugin is `metaskills`, the marketplace is `handicraftsman-skills`.
+3. Re-apply this fork's renames to whatever upstream touched: `ask-matt` is `metaskills-help`, `setup-matt-pocock-skills` is `setup-work-repo`, the plugin is `metaskills`, the marketplace is `handicraftsman-skills`. Git's rename detection can land an upstream edit to `setup-matt-pocock-skills/issue-tracker-*.md` in the `setup-home-repo` or `setup-guild-repo` copy instead: the three skills' `issue-tracker-{github,gitlab,forgejo,local}.md` seed templates stay identical, so copy the changed one to the other two, and carry `SKILL.md` changes to their `ISSUE-TRACKER.md` where they apply.
 4. Re-check the CLAUDE.md invariants (README, `plugin.json` `skills` array, docs pages, `metaskills-help`) for skills upstream added, moved or removed, then run `claude plugin validate . --strict`.

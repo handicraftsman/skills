@@ -35,6 +35,8 @@ Done when the tracker and its repo tags are chosen, and for GitHub, GitLab or Fo
    [one-line summary of where effort issues are tracked]. See `docs/agents/issue-tracker.md`.
    ```
 
+   On GitLab, end the `### Issue tracker` summary with: "Write merge request (MR) descriptions with the `pr` skill."
+
    The block goes in AGENTS.md even when the harness loads CLAUDE.md, because in a Home Repo, CLAUDE.md is only a one-line pointer to AGENTS.md.
 4. For GitHub, GitLab or Forgejo, wire up the remote when no `git remote` points at that host: `git remote add origin <url>`. Then run `gh repo view`, `glab repo view` or `fj repo view` from the Home Repo.
 
