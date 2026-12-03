@@ -1,0 +1,3 @@
+interface:
+  display_name: "Bench-driven development"
+  short_description: "Bench every change to benchmarked code against a fresh baseline"
