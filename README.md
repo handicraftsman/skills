@@ -2,7 +2,7 @@
 
 [![skills.sh](https://skills.sh/b/handicraftsman/skills)](https://skills.sh/handicraftsman/skills)
 
-handicraftsman's fork of [Matt Pocock's skills](https://github.com/mattpocock/skills): agent skills for real engineering, not vibe coding. It ships as the `metaskills` plugin from the `handicraftsman-skills` marketplace and is versioned independently of upstream (see [CHANGELOG.md](./CHANGELOG.md)).
+handicraftsman's kitchen-sink fork of [Matt Pocock's skills](https://github.com/mattpocock/skills): agent skills for real engineering, not vibe coding. This is not a tidy fork that tracks upstream with a few patches. It piles on whatever skills its author finds useful (setup flows, formal proofs, benchmarks, memory safety, monorepos and more), so expect a much bigger and more opinionated set than upstream ships. It ships as the `metaskills` plugin from the `handicraftsman-skills` marketplace and is versioned independently of upstream (see [CHANGELOG.md](./CHANGELOG.md)).
 
 The fork adds Home Repos and Guild Repos ([`setup-home-repo`](./skills/engineering/setup-home-repo/SKILL.md), [`setup-guild-repo`](./skills/engineering/setup-guild-repo/SKILL.md)), Forgejo issue trackers, PowerShell ports of the scripts, and renames `setup-matt-pocock-skills` to [`setup-work-repo`](./skills/engineering/setup-work-repo/SKILL.md) and `ask-matt` to [`metaskills-help`](./skills/engineering/metaskills-help/SKILL.md). Upstream changes are merged in regularly.
 

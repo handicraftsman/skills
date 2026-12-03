@@ -31,7 +31,7 @@ Repo-internal changes (`.agents/`, CI, scripts nobody installs) need no changese
 
 ## Releasing
 
-Run `npm run version` (it consumes the changesets into `CHANGELOG.md` and syncs `plugin.json`), commit as `chore: version skills`, then run `claude plugin validate . --strict`. The `Release` workflow does the same on push to `main` by opening a version PR.
+Run `npm run version` (it consumes the changesets into `CHANGELOG.md` and syncs `plugin.json`), commit as `chore: version skills`, then run `claude plugin validate . --strict`. No CI does this for you: the fork carries no GitHub workflows.
 
 ## Merging upstream
 
