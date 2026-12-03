@@ -24,3 +24,4 @@ npx skills@latest add handicraftsman/skills --skill=<name>
 - **[setup-bench-driven-dev](./setup-bench-driven-dev/SKILL.md)**: Opt a work repo, or some of its paths or monorepo components, into bench-driven development, with per-path thresholds, gates and critical paths. User-invoked.
 - **[bench-driven-dev](./bench-driven-dev/SKILL.md)**: Bench every change to benchmarked code against a fresh, interleaved baseline, running only the benchmarks that cover the change, and log each iteration for the PR.
 - **[perfect-docs](./perfect-docs/SKILL.md)**: The target state for a library's docs site: quick starts, Learn, Guides and Reference, one home per fact, concepts in learning-graph order, every code example checked against the source, every export covered, rigorous cross-links and redirects.
+- **[mise](./mise/SKILL.md)**: Run a repo's tools and tasks through mise: pinned tools via `mise x --`, existing tasks via `mise run`, new tools via `mise use`.
