@@ -50,6 +50,8 @@ A 30-second flaky loop is barely better than no loop; a 2-second deterministic o
 
 The goal is not a clean repro but a **higher reproduction rate**. Loop the trigger 100×, parallelise, add stress, narrow timing windows, inject sleeps. A 50%-flake bug is debuggable; 1% is not, so keep raising the rate until it's debuggable.
 
+Crashes, corrupted data, heisenbugs and leaks in code without memory guarantees often are memory bugs: run the loop under a sanitizer or Valgrind, which turns them into a deterministic report at the bad access. Under `docs/agents/memory-safety.md`'s scope, use its `check` commands and the `memory-safety` skill's tool files.
+
 ### When you genuinely cannot build a loop
 
 Stop and say so explicitly. List what you tried. Ask the user for: (a) access to whatever environment reproduces it, (b) a redacted captured artifact (HAR file, log dump, core dump, screen recording with timestamps), or (c) permission to add temporary production instrumentation. Do **not** proceed to hypothesise without a loop.

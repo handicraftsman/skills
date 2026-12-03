@@ -1,0 +1,5 @@
+interface:
+  display_name: "Setup memory safety"
+  short_description: "Opt a repo or its components into memory-safety rules and checks"
+policy:
+  allow_implicit_invocation: false

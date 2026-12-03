@@ -1,0 +1,3 @@
+interface:
+  display_name: "Memory safety"
+  short_description: "Write memory- and resource-safe code and prove it leaks nothing"
