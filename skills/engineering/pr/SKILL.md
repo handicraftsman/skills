@@ -165,6 +165,8 @@ Execution-based evidence is A-tier. Test results, console output. Show the exact
 
 When `$(git rev-parse --git-common-dir)/bench/<branch>.md` exists, add its benchmarks here as the `bench-driven-dev` skill's "The PR section" describes.
 
+When the branch touches code under `docs/agents/proof-driven-dev.md`'s scope, add its proofs here as the `proof-driven-dev` skill's "The PR section" describes.
+
 ### Merge Danger
 
 Describe whether it's a one-way or two-way door. You can walk back through two-way doors, but not one-way doors. A PR that is cheap to roll back is lower risk. Changes that involve destructive actions or hard-to-reverse decisions are one-way doors.

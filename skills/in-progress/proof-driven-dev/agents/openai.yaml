@@ -1,0 +1,3 @@
+interface:
+  display_name: "Proof-driven development"
+  short_description: "Specify, implement and formally prove every change to in-scope code"
