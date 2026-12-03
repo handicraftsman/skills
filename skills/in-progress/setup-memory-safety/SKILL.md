@@ -1,7 +1,6 @@
 ---
 name: setup-memory-safety
-description: Opt a work repo, or some of its paths or monorepo components, into memory- and resource-safety rules with sanitizer, Valgrind, Miri and leak-assertion checks, or edit an existing opt-in. User-invoked.
-disable-model-invocation: true
+description: Opt a work repo, or some of its paths or monorepo components, into memory- and resource-safety rules with sanitizer, Valgrind, Miri and leak-assertion checks, or edit an existing opt-in. Use when the user asks to opt code into memory-safety rules or sanitizer checks, or to change which paths follow them.
 ---
 
 # Setup memory safety

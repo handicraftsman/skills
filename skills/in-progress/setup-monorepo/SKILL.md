@@ -1,7 +1,6 @@
 ---
 name: setup-monorepo
-description: Turn a work repo into a monorepo of small components, each with a COMPSPEC.md, run under a mode's rules (unixish first), or upgrade one already set up. User-invoked.
-disable-model-invocation: true
+description: Turn a work repo into a monorepo of small components, each with a COMPSPEC.md, run under a mode's rules (unixish first), or upgrade one already set up. Use when the user asks to turn a repo into a monorepo, or to upgrade one set up with `docs/agents/monorepo.md`.
 ---
 
 # Setup Monorepo

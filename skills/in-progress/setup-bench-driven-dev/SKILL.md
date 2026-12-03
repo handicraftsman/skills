@@ -1,7 +1,6 @@
 ---
 name: setup-bench-driven-dev
-description: Opt a work repo, or some of its paths or monorepo components, into bench-driven development, with per-path thresholds and gates, or edit an existing opt-in. User-invoked.
-disable-model-invocation: true
+description: Opt a work repo, or some of its paths or monorepo components, into bench-driven development, with per-path thresholds and gates, or edit an existing opt-in. Use when the user asks to opt code into benchmark gates, or to change which paths are benchmarked and their thresholds.
 ---
 
 # Setup bench-driven development

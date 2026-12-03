@@ -1,7 +1,6 @@
 ---
 name: setup-proof-driven-dev
-description: Opt a work repo, or some of its paths or monorepo components, into proof-driven development, choosing the proof level and verifier per component, or edit an existing opt-in. User-invoked.
-disable-model-invocation: true
+description: Opt a work repo, or some of its paths or monorepo components, into proof-driven development, choosing the proof level and verifier per component, or edit an existing opt-in. Use when the user asks to opt code into formal proofs, or to change which paths are proved and how.
 ---
 
 # Setup proof-driven development

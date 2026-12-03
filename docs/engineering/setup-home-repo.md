@@ -6,7 +6,7 @@ It never hardcodes a path in prose. Facts about the effort go in a committed `co
 
 ## When to reach for it
 
-You invoke this by typing `/setup-home-repo`, and the agent won't reach for it on its own.
+Type `/setup-home-repo`, or ask the agent to set up or join a Home Repo: it can reach for the skill itself.
 
 | Situation | Reach for |
 | --- | --- |

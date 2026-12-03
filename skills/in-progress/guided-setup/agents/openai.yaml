@@ -1,0 +1,5 @@
+interface:
+  display_name: "Guided Setup"
+  short_description: "Configure this workspace from what you want to do"
+policy:
+  allow_implicit_invocation: false

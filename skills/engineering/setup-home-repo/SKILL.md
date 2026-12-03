@@ -1,7 +1,6 @@
 ---
 name: setup-home-repo
-description: Set up a Home Repo (one repo holding an effort's shared skills, docs, config and issue tracker), or join one by choosing your roles and work repos.
-disable-model-invocation: true
+description: Set up a Home Repo (one repo holding an effort's shared skills, docs, config and issue tracker), or join one by choosing your roles and work repos. Use when the user asks to set up or join a Home Repo, or to hold one effort's shared skills and config in one place.
 ---
 
 # Setup Home Repo

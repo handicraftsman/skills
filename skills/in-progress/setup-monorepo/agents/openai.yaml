@@ -1,5 +1,3 @@
 interface:
   display_name: "Setup Monorepo"
   short_description: "Turn a work repo into a monorepo of components"
-policy:
-  allow_implicit_invocation: false

@@ -1,7 +1,6 @@
 ---
 name: setup-tigerstyle
-description: Opt a work repo, or some of its paths or monorepo components, into TigerStyle coding rules, with per-path overrides, or edit an existing opt-in. User-invoked.
-disable-model-invocation: true
+description: Opt a work repo, or some of its paths or monorepo components, into TigerStyle coding rules, with per-path overrides, or edit an existing opt-in. Use when the user asks to opt code into TigerStyle or Power of Ten, or to change which paths follow it.
 ---
 
 # Setup TigerStyle

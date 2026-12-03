@@ -1,5 +1,3 @@
 interface:
   display_name: "Setup bench-driven development"
   short_description: "Opt a repo or its components into bench-driven development"
-policy:
-  allow_implicit_invocation: false

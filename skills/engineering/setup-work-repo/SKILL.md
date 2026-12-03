@@ -1,7 +1,6 @@
 ---
 name: setup-work-repo
-description: "Configure this repo as a work repo for the engineering skills: set up its issue tracker, triage label vocabulary, and domain doc layout. Run once before first use of the other engineering skills."
-disable-model-invocation: true
+description: "Configure this repo as a work repo for the engineering skills: its issue tracker, triage label vocabulary, and domain doc layout. Use when the user asks to set up or reconfigure a work repo, or another skill needs `docs/agents/` config that is missing."
 ---
 
 # Setup Work Repo
