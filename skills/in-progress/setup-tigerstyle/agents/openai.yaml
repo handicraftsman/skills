@@ -1,0 +1,5 @@
+interface:
+  display_name: "Setup TigerStyle"
+  short_description: "Opt a repo or its components into TigerStyle"
+policy:
+  allow_implicit_invocation: false
