@@ -20,5 +20,6 @@ Override keys, set as a nested list under a scope path:
   - line-columns-max: 120
   - assertions-per-function-min: 2
   - assertions: debug
+  - dependencies: approve
   - off: [static-allocation, sized-types]
 -->

@@ -208,7 +208,11 @@ P10-4, TS. Functions are at most `function-lines-max` lines (default 70). Split 
 
 ### `few-dependencies`
 
-TS. **Neutral.** Every dependency is a supply-chain, safety and performance risk. Add one only when writing the code yourself would be clearly worse, and say why in the change.
+TS. **Neutral.** Every dependency is a supply-chain, safety and performance risk. The scope's `dependencies` setting decides what a new one takes; dependencies the project already has stay usable in every mode.
+
+- `none` (the default, TigerStyle's "zero dependencies"): write the code yourself. When that is clearly unreasonable, stop and tell the user which library you would add and why, and leave the choice to them.
+- `approve`: propose each new dependency to the user (name, version, what it does for this change, what writing it yourself would cost) and add it only after they approve it. An approval covers that dependency, not the next one.
+- `allow`: add dependencies the way the project normally does, and say why in the change.
 
 ### `one-toolchain`
 

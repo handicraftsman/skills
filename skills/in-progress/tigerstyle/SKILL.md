@@ -23,6 +23,7 @@ No `docs/agents/tigerstyle.md`, and the user asked for TigerStyle anyway: every 
 | `line-columns-max` | 100 | Rule `line-columns-max`. |
 | `assertions-per-function-min` | 2 | Rule `assertion-density`. |
 | `assertions` | `always` | `always` keeps assertions in every build; `debug` uses the language's debug-only form. |
+| `dependencies` | `none` | Rule `few-dependencies`: `none` adds no new dependency, `approve` adds one after the user approves it, `allow` adds them normally. |
 | `off` | none | Rule IDs switched off for this scope. |
 
 **Done when:** you know, per file, whether it is in scope and its settings.

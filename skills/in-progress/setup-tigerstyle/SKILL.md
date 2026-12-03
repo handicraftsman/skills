@@ -28,13 +28,25 @@ Then propose exempt paths from what you find: vendored code (`vendor/`, `third_p
 
 **Done when:** the user has confirmed the scope list and the exempt list.
 
-## 3. Ask about overrides
+## 3. Ask about dependencies
 
-Ask whether any scope needs a setting other than the default, and record only those the user sets. The keys and their defaults are in the `tigerstyle` skill's settings table: `function-lines-max` (70), `line-columns-max` (100), `assertions-per-function-min` (2), `assertions` (`always` or `debug`), and `off` (rule IDs, listed in the `tigerstyle` skill's `RULES.md`). Rules that fit a language poorly are already relaxed for it, so `off` is for project choices, such as a browser frontend that cannot preallocate.
+TigerStyle forbids new dependencies by default. Ask, for the whole scope list and then for any scope that differs, which policy applies:
+
+- `none` (default): no new libraries; the agent writes the code itself or asks.
+- `approve`: the agent proposes each new library and adds it only after a human approves it.
+- `allow`: libraries are added the way the project normally does.
+
+On an edit, show the current policy per scope first. Record `dependencies` only where it differs from `none`.
+
+**Done when:** the user has chosen a policy for every scope.
+
+## 4. Ask about other overrides
+
+Ask whether any scope needs any other setting changed from its default, and record only those the user sets. The keys and their defaults are in the `tigerstyle` skill's settings table: `function-lines-max` (70), `line-columns-max` (100), `assertions-per-function-min` (2), `assertions` (`always` or `debug`), and `off` (rule IDs, listed in the `tigerstyle` skill's `RULES.md`). Rules that fit a language poorly are already relaxed for it, so `off` is for project choices, such as a browser frontend that cannot preallocate.
 
 **Done when:** the user has said which overrides each scope gets, or that none do.
 
-## 4. Write
+## 5. Write
 
 Write `docs/agents/tigerstyle.md` from the seed template: the scope list with overrides nested under their path, the exempt list, and the override comment kept for later editors. Run on an edit, change only what the user asked to change.
 
