@@ -1,30 +1,18 @@
-<p>
-  <a href="https://www.aihero.dev/s/skills-newsletter">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://res.cloudinary.com/total-typescript/image/upload/v1777382277/skills-repo-dark_2x.png">
-      <source media="(prefers-color-scheme: light)" srcset="https://res.cloudinary.com/total-typescript/image/upload/v1777382277/skill-repo-light_2x.png">
-      <img alt="Skills" src="https://res.cloudinary.com/total-typescript/image/upload/v1777382277/skill-repo-light_2x.png" width="369">
-    </picture>
-  </a>
-</p>
+# metaskills
 
-# Skills For Real Engineers
+[![skills.sh](https://skills.sh/b/handicraftsman/skills)](https://skills.sh/handicraftsman/skills)
 
-[![skills.sh](https://skills.sh/b/mattpocock/skills)](https://skills.sh/mattpocock/skills)
+handicraftsman's fork of [Matt Pocock's skills](https://github.com/mattpocock/skills): agent skills for real engineering, not vibe coding. It ships as the `metaskills` plugin from the `handicraftsman-skills` marketplace and is versioned independently of upstream (see [CHANGELOG.md](./CHANGELOG.md)).
 
-My agent skills that I use every day to do real engineering - not vibe coding.
+The fork adds Home Repos and Guild Repos ([`setup-home-repo`](./skills/engineering/setup-home-repo/SKILL.md), [`setup-guild-repo`](./skills/engineering/setup-guild-repo/SKILL.md)), Forgejo issue trackers, PowerShell ports of the scripts, and renames `setup-matt-pocock-skills` to [`setup-work-repo`](./skills/engineering/setup-work-repo/SKILL.md) and `ask-matt` to [`metaskills-help`](./skills/engineering/metaskills-help/SKILL.md). Upstream changes are merged in regularly.
 
 Developing real applications is hard. Approaches like GSD, BMAD, and Spec-Kit try to help by owning the process. But while doing so, they take away your control and make bugs in the process hard to resolve.
 
-These skills are designed to be small, easy to adapt, and composable. They work with any model. They're based on decades of engineering experience. Hack around with them. Make them your own. Enjoy.
-
-If you want to keep up with changes to these skills, and any new ones I create, you can join ~60,000 other devs on my newsletter:
-
-[Sign Up To The Newsletter](https://www.aihero.dev/s/skills-newsletter)
+These skills are designed to be small, easy to adapt, and composable. They work with any model. Hack around with them. Make them your own. Enjoy.
 
 ## Installation (30-second setup)
 
-A plugin updates itself. [skills.sh](https://skills.sh/mattpocock/skills) copies editable files into your project, and you update them by hand. Pick one per agent, because installing both gives you every skill twice.
+A plugin updates itself. [skills.sh](https://skills.sh/handicraftsman/skills) copies editable files into your project, and you update them by hand. Pick one per agent, because installing both gives you every skill twice.
 
 ### 1. Get the skills
 
@@ -32,10 +20,11 @@ A plugin updates itself. [skills.sh](https://skills.sh/mattpocock/skills) copies
 <summary><strong>Claude Code</strong></summary>
 
 ```bash
-claude plugin install mattpocock-skills@claude-plugins-official
+claude plugin marketplace add handicraftsman/skills
+claude plugin install metaskills@handicraftsman-skills
 ```
 
-Updates itself by default.
+Then, once, open `/plugin`, go to **Marketplaces**, and enable auto-update for `handicraftsman-skills`.
 
 </details>
 
@@ -77,8 +66,8 @@ In VS Code, run **Chat: Install Plugin From Source** and enter `https://github.c
 <summary><strong>Gemini CLI</strong> (manual updates)</summary>
 
 ```bash
-gemini skills install https://github.com/mattpocock/skills.git --path skills/engineering
-gemini skills install https://github.com/mattpocock/skills.git --path skills/productivity
+gemini skills install https://github.com/handicraftsman/skills.git --path skills/engineering
+gemini skills install https://github.com/handicraftsman/skills.git --path skills/productivity
 ```
 
 Re-run both commands to update.
@@ -89,7 +78,7 @@ Re-run both commands to update.
 <summary><strong>Any other agent, or editable files</strong> (manual updates)</summary>
 
 ```bash
-npx skills@latest add mattpocock/skills -a <agent>  # cursor, opencode, devin, windsurf, amp, pi; omit -a to choose
+npx skills@latest add handicraftsman/skills -a <agent>  # cursor, opencode, devin, windsurf, amp, pi; omit -a to choose
 ```
 
 When the installer asks which skills to take, include `setup-work-repo`. To update, run `npx skills@latest update`, and re-run `add` to pick up new skills.
@@ -107,6 +96,8 @@ In your agent, run it once per repo. It will:
 ### 3. Bam - you're ready to go.
 
 ## Why These Skills Exist
+
+This section is Matt Pocock's original rationale, in his words, from [mattpocock/skills](https://github.com/mattpocock/skills).
 
 I built these skills as a way to fix common failure modes I see with Claude Code, Codex, and other coding agents.
 
@@ -258,3 +249,7 @@ General workflow tools, not code-specific.
 
 - **[grilling](./skills/productivity/grilling/SKILL.md)**: Interview the user relentlessly about a plan, decision, or idea until every branch of the design tree is resolved. The reusable interview primitive behind `grill-me`, `grill-with-docs`, `triage`, `wayfinder` and `improve-codebase-architecture`.
 - **[writing-for-agents](./skills/productivity/writing-for-agents/SKILL.md)**: Writing documents for agents: skills, AGENTS.md/CLAUDE.md, and any doc an agent reaches by a pointer.
+
+## Credits
+
+Almost all of these skills, and the thinking behind them, are by [Matt Pocock](https://www.aihero.dev). The original lives at [github.com/mattpocock/skills](https://github.com/mattpocock/skills); go there for upstream releases, issues and discussions about the original skills. This fork keeps his [MIT license](./LICENSE).
