@@ -21,7 +21,8 @@ This is a prompt-driven skill, not a deterministic script. Explore, present what
 Look at the current repo to understand its starting state. Read whatever exists; don't assume:
 
 - `git remote -v` and `.git/config`: is this a GitHub repo? Which one?
-- `AGENTS.md` and `CLAUDE.md` at the repo root: does either exist? Is there already an `## Agent skills` section in either?
+- `AGENTS.md` and `CLAUDE.md` at the repo root: does either exist? Is there already an `## Agent skills` section in either? Is `CLAUDE.md` only a pointer to `AGENTS.md` (such as the one line `@AGENTS.md`)?
+- Where this repo sits among the other setup skills' output: is it a **Home Repo** (its AGENTS.md has a `## Config` section, beside a `config.md`), a work repo some Home Repo's `config.md` lists, or a directory inside a **Guild Repo** (`guild.md` at a git root above it)? When it is any of these, read [Home and Guild Repos](#home-and-guild-repos) below before Step 2.
 - `GLOSSARY.md` and `GLOSSARY-MAP.md` at the repo root, and the legacy `CONTEXT.md` / `CONTEXT-MAP.md`. If a legacy file exists, offer to `git mv` it to its `GLOSSARY` name and rewrite those names in `docs/agents/domain.md`.
 - `docs/adr/` and any `src/*/docs/adr/` directories
 - `docs/agents/`: does this skill's prior output already exist?
@@ -39,13 +40,13 @@ Lead each section with the recommended answer so the user can accept it in a wor
 
 > Explainer: The "issue tracker" is where issues live for this repo. Skills like `to-tickets`, `triage`, and `to-spec` read from and write to it. They need to know whether to call `gh issue create`, write a markdown file under `.scratch/`, or follow some other workflow you describe. Pick the place you actually track work for this repo.
 
-Default posture: these skills were designed for GitHub. If a `git remote` points at GitHub, propose that. If a `git remote` points at GitLab (`gitlab.com` or a self-hosted host), propose GitLab. If a `git remote` points at a Forgejo instance (`codeberg.org`, or a self-hosted Forgejo or Gitea host), propose Forgejo. If this repo is a work repo of a Home Repo with an effort tracker (the session runs from a Home Repo whose `config.md` lists this repo, or the conversation says so), propose **Home Repo** ahead of all three. Otherwise (or if the user prefers), offer:
+Default posture: these skills were designed for GitHub. If a `git remote` points at GitHub, propose that. If a `git remote` points at GitLab (`gitlab.com` or a self-hosted host), propose GitLab. If a `git remote` points at a Forgejo instance (`codeberg.org`, or a self-hosted Forgejo or Gitea host), propose Forgejo. If this repo is a work repo of a Home Repo with an effort tracker (the session runs from a Home Repo whose `config.md` lists this repo, or the conversation says so), or a directory inside a Guild Repo, propose **Home Repo** ahead of all three. Otherwise (or if the user prefers), offer:
 
 - **GitHub**: issues live in the repo's GitHub Issues (uses the `gh` CLI)
 - **GitLab**: issues live in the repo's GitLab Issues (uses the [`glab`](https://gitlab.com/gitlab-org/cli) CLI)
 - **Forgejo**: issues live in the repo's issues on a Forgejo instance such as Codeberg (uses the [`fj`](https://codeberg.org/forgejo-contrib/forgejo-cli/wiki) CLI)
 - **Local markdown**: issues live as files under `.scratch/<feature>/` in this repo (good for solo projects or repos without a remote)
-- **Home Repo**: issues live in the effort tracker of the Home Repo this repo belongs to, so there's no tracker to configure here. Infer the Home Repo from this session; if you can't, from an `### Issue tracker` line already in this repo's AGENTS.md; otherwise ask. Skip Section B: the labels are the Home Repo's.
+- **Home Repo**: issues live in the effort tracker of the Home Repo this repo belongs to (inside a Guild Repo, the guild tracker when that Home Repo has none, or when no Home Repo lists this directory), so there's no tracker to configure here. Infer the Home Repo from this session; if you can't, from an `### Issue tracker` line already in this repo's AGENTS.md; otherwise ask. Skip Section B: the labels are the parent tracker's.
 - **Other** (Jira, Linear, etc.): ask the user to describe the workflow in one paragraph; the skill will record it as freeform prose
 
 Record the choice in `docs/agents/issue-tracker.md`. The GitHub, GitLab and Forgejo templates carry a "PRs as a request surface" flag, defaulted **off**. Leave it off and don't raise it: a user who wants external PRs in the triage queue can flip the flag in the file later.
@@ -77,9 +78,9 @@ Let them edit before writing.
 
 **Pick the file to edit:**
 
-- If `CLAUDE.md` exists, edit it.
+- If `CLAUDE.md` exists and holds more than a pointer to `AGENTS.md`, edit it.
 - Else if `AGENTS.md` exists, edit it.
-- If neither exists, ask the user which one to create; don't pick for them.
+- If neither exists, ask the user which one to create; don't pick for them. Inside a Home Repo's tree or a Guild Repo, recommend what the parent uses: `AGENTS.md`, plus a one-line `@AGENTS.md` `CLAUDE.md` when the parent has one.
 
 Never create `AGENTS.md` when `CLAUDE.md` already exists (or vice versa); always edit the one that's already there.
 
@@ -118,6 +119,15 @@ Then write the docs files using the seed templates in this skill folder as a sta
 - [domain.md](./domain.md): domain doc consumer rules + layout
 
 For "other" issue trackers, write `docs/agents/issue-tracker.md` from scratch using the user's description.
+
+### Home and Guild Repos
+
+`/setup-home-repo` and `/setup-guild-repo` write files this skill also touches. Honor what they chose:
+
+- **Keep an existing tracker.** When `docs/agents/issue-tracker.md` already exists, whichever setup skill wrote it, recommend keeping it and skip Section A. Rewrite it only when the user asks to switch, and then keep its `## Repo tags` section.
+- **In a Home Repo**, the tracker is the effort tracker. Never offer the **Home Repo** option for the Home Repo itself. When Section A writes or switches a tracker here, also run the Choose and Apply steps of [setup-home-repo's REPO-TAGS.md](../setup-home-repo/REPO-TAGS.md) with `repo:` tags (plus `home:` in a guild tracker).
+- **Inside a Guild Repo**, this repo is a directory of the guild's git history: never `git init` or add a remote, and run tracker commands against the guild's remote or the tracker's own repo.
+- **Leave their sections alone.** Edit only the `## Agent skills` block; never touch a `## Config` or `## Guild` section in the same file.
 
 ### 5. Done
 

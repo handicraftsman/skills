@@ -4,7 +4,9 @@ Where issues about the effort as a whole live: work that spans repos, or is abou
 
 ## Choose
 
-Offer these, recommending the first that fits:
+When the Home Repo already has `docs/agents/issue-tracker.md` (from `/setup-work-repo` or an earlier run), recommend keeping it, and settle only its repo tags.
+
+Otherwise offer these, recommending the first that fits:
 
 - **GitHub**: issues live in the Home Repo's GitHub Issues (uses the `gh` CLI). Recommend when the Home Repo's remote is, or will be, on GitHub.
 - **GitLab**: issues live in the Home Repo's GitLab Issues (uses the [`glab`](https://gitlab.com/gitlab-org/cli) CLI). Recommend when the remote is on `gitlab.com` or a self-hosted GitLab.

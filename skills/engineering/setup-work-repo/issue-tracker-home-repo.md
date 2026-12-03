@@ -8,7 +8,8 @@ Work through these in order and use the first that answers:
 
 1. **This session**: the session runs from a Home Repo (its AGENTS.md has a `## Config` section) whose `config.md` lists this repo, or the conversation names the Home Repo. Use that Home Repo.
 2. **AGENTS.md**: the `### Issue tracker` line in this repo's `## Agent skills` block names the Home Repo and its remote. Use that Home Repo, cloning or pulling it as its own config describes.
-3. **Ask the user** which Home Repo this repo belongs to.
+3. **Guild**: this repo is a directory of a Guild Repo (a monorepo with `guild.md` at its root). Use the Home Repo whose `config.md` lists this directory; when none does, use the guild tracker in the guild root's `docs/agents/issue-tracker.md` directly.
+4. **Ask the user** which Home Repo this repo belongs to.
 
 Then read the Home Repo's `docs/agents/issue-tracker.md`. That file is the tracker's real workflow; this one only points at it. When the Home Repo has none and sits in a Guild Repo (a monorepo with `guild.md` at its root), use the guild tracker in the guild root's `docs/agents/issue-tracker.md`.
 

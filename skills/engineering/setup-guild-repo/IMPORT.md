@@ -12,6 +12,8 @@ For each repo the user names, settle:
 
 Then check each one for what stops working in a subdirectory, and list it: CI config (`.github/`, `.gitlab-ci.yml`, `.forgejo/`), git hooks, root-relative paths in build files, and a `.gitignore` written for the repo root. Recommend moving CI config to the monorepo root and leaving the rest for the user.
 
+Also list each repo's own `docs/agents/issue-tracker.md`, written by `/setup-work-repo` or `/setup-home-repo`: it overrides the guild tracker for that directory. Recommend keeping it.
+
 Done when every repo has a source, branch, directory and history choice, and its subdirectory breakages are listed. Show them in Step 4 as a table: repo, source and branch, directory, history, breakages.
 
 ## Apply

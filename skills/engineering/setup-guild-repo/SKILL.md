@@ -32,7 +32,7 @@ Decisions, with the answer to recommend:
 - Which Home Repos each org node recommends, and for which roles. A node's recommendation also reaches every node below it. Recommend each Home Repo at the lowest node whose whole subtree works in it.
 - Separate git repos to bring into the guild as directories: existing Home Repos and work repos. Read [IMPORT.md](IMPORT.md) and settle its Choose step. Recommend none when the user names none.
 - The guild tracker, the one issue tracker for the whole guild. Read [ISSUE-TRACKER.md](ISSUE-TRACKER.md) and settle its Choose step.
-- Which file the harness loads at session start: AGENTS.md, CLAUDE.md, or both. Recommend what the user's setup shows.
+- Which file the harness loads at session start: AGENTS.md, CLAUDE.md, or both. Recommend what the user's setup shows, and what the monorepo root and its existing Home Repos already use.
 
 Done when every org node, Home Repo and import has a settled answer, and the tracker is chosen. Then go to Step 3: the user creating the guild also needs a place in it.
 
@@ -60,7 +60,7 @@ Done when the user approves every item shown.
 
 Work on a new local branch.
 
-1. Create mode: write the root AGENTS.md, or replace only its `## Guild` section when one exists. If the harness loads a different file, write that file as one line pointing to AGENTS.md (for CLAUDE.md: `@AGENTS.md`).
+1. Create mode: write the root AGENTS.md, or when it exists, add or replace only its `## Guild` section and keep everything else, including an `## Agent skills` block `/setup-work-repo` wrote. If the harness loads a different file, write that file as one line pointing to AGENTS.md (for CLAUDE.md: `@AGENTS.md`). When that file already holds more than a pointer, move its content into AGENTS.md first, merging any `## Agent skills` block into AGENTS.md's, and show the move in Step 4.
 2. Write `guild.md` and `guild.local.md`. Add `guild.local.md` and `config.local.md` to the root `.gitignore`, which covers every nested Home Repo, and confirm both with `git check-ignore`.
 3. Run the Apply step of [IMPORT.md](IMPORT.md), when imports were chosen.
 4. Create the directory of each new Home Repo.

@@ -4,7 +4,9 @@ The one issue tracker for the whole guild: issues that span Home Repos, issues a
 
 ## Choose
 
-Offer these, recommending the first that fits:
+When the monorepo root already has `docs/agents/issue-tracker.md` (from `/setup-work-repo` or an earlier run), recommend keeping it as the guild tracker, and settle only its repo tags.
+
+Otherwise offer these, recommending the first that fits:
 
 - **GitHub**: issues live in the guild's GitHub Issues (uses the `gh` CLI). Recommend when the monorepo's remote is on GitHub.
 - **GitLab**: issues live in the guild's GitLab Issues (uses the [`glab`](https://gitlab.com/gitlab-org/cli) CLI). Recommend when the remote is on `gitlab.com` or a self-hosted GitLab.

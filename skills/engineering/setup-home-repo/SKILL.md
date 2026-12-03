@@ -47,7 +47,7 @@ Decisions, with the answer to recommend:
 
 - Which repos become work repos. Recommend those with commits in the last 6 months. Join mode asks only about **new** repos.
 - The default projects directory, where new clones go. With one projects directory, it is that one. With several, always ask, and recommend the one holding most work repos. Join mode asks only when the local config marks no default.
-- Which file the harness loads at session start: AGENTS.md, CLAUDE.md, or both. Recommend what the user's setup shows.
+- Which file the harness loads at session start: AGENTS.md, CLAUDE.md, or both. Recommend what the user's setup shows, and when the Home Repo already exists as a repo, what it already uses.
 - Create mode: where the Home Repo lives, and whether it is new or existing. Recommend a new private repo beside the others.
 - Create mode: who the effort spans (one person, a team, several teams, a sub-project under a product, a cross-product effort, or a mix), and the roles that follow. Recommend one role per kind of person who will run agents here; a one-person effort gets one role.
 - Create mode: the work repos each role recommends. Recommend the repos people in that role commit to most.
@@ -77,7 +77,7 @@ Done when the user approves every item shown.
 
 ## Step 6: Apply the plan
 
-1. Create the Home Repo if needed. In create mode, write AGENTS.md. In join mode, replace only its `## Config` section and keep everything else. If the harness loads a different file, write that file as one line pointing to AGENTS.md (for CLAUDE.md: `@AGENTS.md`).
+1. Create the Home Repo if needed. Write AGENTS.md, or when it exists, add or replace only its `## Config` section and keep everything else, including an `## Agent skills` block `/setup-work-repo` wrote. If the harness loads a different file, write that file as one line pointing to AGENTS.md (for CLAUDE.md: `@AGENTS.md`). When that file already holds more than a pointer, move its content into AGENTS.md first, merging any `## Agent skills` block into AGENTS.md's, and show the move in Step 5.
 2. Write the shared config and the local config. Add `config.local.md` to `.gitignore` and confirm with `git check-ignore config.local.md`.
 3. Clone any repos the user chose to clone now, and record their paths in the local config.
 4. Apply the shared-material table, when Step 4 ran.

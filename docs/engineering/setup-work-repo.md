@@ -21,7 +21,7 @@ It writes into the repo you run it in:
 | `issue-tracker.md` | `docs/agents/` |
 | `domain.md` | `docs/agents/` |
 | `triage-labels.md` | `docs/agents/`, only when the `triage` skill is installed |
-| An `## Agent skills` block | whichever of `CLAUDE.md` or `AGENTS.md` already exists |
+| An `## Agent skills` block | whichever of `CLAUDE.md` or `AGENTS.md` already exists, and `AGENTS.md` when `CLAUDE.md` only points at it |
 
 You commit all of it as markdown. There is no user-level or global mode. The config lives in the repo, so every repo gets its own copy.
 
@@ -60,7 +60,11 @@ The direct answer after v1.1 was yes. The skill's own closing message is softer.
 
 **It wrote to `CLAUDE.md`, but I'm on Codex.**
 
-This is a known gap, and still open. The file-selection rule is "edit `CLAUDE.md` if it exists, else `AGENTS.md`". It checks which file exists, not which [harness](https://www.aihero.dev/ai-coding-dictionary/harness) is running. In a repo with a `CLAUDE.md` left over from Claude Code, the skill writes its `## Agent skills` block to a file Codex never reads. Users have two workarounds: move the block to `AGENTS.md` by hand, or keep `AGENTS.md` canonical and make `CLAUDE.md` a one-line pointer at it. If neither file exists, the skill asks you which to create instead of picking one. This has confused people who expected it to decide.
+This is a known gap, and still open. The file-selection rule is "edit `CLAUDE.md` if it exists, else `AGENTS.md`". It checks which file exists, not which [harness](https://www.aihero.dev/ai-coding-dictionary/harness) is running. In a repo with a `CLAUDE.md` left over from Claude Code, the skill writes its `## Agent skills` block to a file Codex never reads. The fix is to keep `AGENTS.md` canonical and make `CLAUDE.md` a one-line pointer at it (`@AGENTS.md`): the skill sees the pointer and writes to `AGENTS.md`. That is also the layout [setup-home-repo](https://aihero.dev/skills-setup-home-repo) and [setup-guild-repo](https://aihero.dev/skills-setup-guild-repo) write. If neither file exists, the skill asks you which to create instead of picking one, recommending the parent Home Repo's or guild's layout when there is one.
+
+**I already ran setup-home-repo or setup-guild-repo. Will this undo it?**
+
+No. It keeps an existing `docs/agents/issue-tracker.md` and its repo tags, edits only the `## Agent skills` block (never `## Config` or `## Guild`), and inside a Guild Repo never runs `git init` or adds a remote. A work repo inside a Home Repo's tree or a guild defaults to the parent's tracker.
 
 **It didn't create my triage labels.**
 
