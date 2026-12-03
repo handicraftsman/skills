@@ -1,5 +1,13 @@
 # metaskills (handicraftsman's fork)
 
+## 0.1.0
+
+### Minor Changes
+
+- [`0f4ede1`](https://github.com/handicraftsman/skills/commit/0f4ede1e571baf252c774a3daeeceaa164d836a0) Thanks [@handicraftsman](https://github.com/handicraftsman)! - Claude Code now installs this fork from its own marketplace (`claude plugin marketplace add handicraftsman/skills`, then `claude plugin install metaskills@handicraftsman-skills`) instead of `mattpocock-skills@claude-plugins-official`, which installs upstream's plugin. The Gemini and skills.sh commands point at `handicraftsman/skills` too.
+
+- [`b388671`](https://github.com/handicraftsman/skills/commit/b388671ad224bb422dff3c009f622b917839b2f7) Thanks [@handicraftsman](https://github.com/handicraftsman)! - Merged upstream `mattpocock/skills` up to `58af1d7`. `code-review` reviews uncommitted work too, and `implement` commits before calling it. `implement-spec` comments the review reports on the PR. `to-tickets` names the parent issue's title and makes the Parent section optional. `domain-modeling` bolds related glossary terms and says what happens to an ADR when the code moves on. The setup skills' GitHub frontier query reads a map's sub-issues through the API, GitLab trackers point agents at `pr` for merge requests, and `setup-work-repo` no longer guesses which skills read its config. In-progress: `chief-of-staff` refocuses on delegating and remembering, `perfect-docs` is added, and `software-factory` installs under strict YAML parsers.
+
 Versioned independently of [mattpocock/skills](https://github.com/mattpocock/skills), whose changelog covers everything before this fork (upstream 1.3.2). Versioning rules live in [.agents/versioning.md](./.agents/versioning.md).
 
 ## 0.0.1
