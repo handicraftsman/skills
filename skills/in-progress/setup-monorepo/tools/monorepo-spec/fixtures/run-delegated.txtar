@@ -1,0 +1,121 @@
+-- args --
+run
+apps/invoice-parser
+build
+-- exit --
+0
+-- stdout --
+build
+-- repo/apps/invoice-parser/COMPSPEC.md --
+---
+name: invoice-parser
+implements: specs/invoice-format
+consumes:
+  - libs/money
+ai-policy: deny
+---
+
+## Purpose
+
+Parse invoice lines into totals.
+
+## Interface
+
+Reads invoice lines on stdin, prints the total.
+
+## Behaviour
+
+Sums every amount.
+
+## Errors
+
+Exits 1 on a malformed line.
+
+## Scripts
+
+### `test`
+
+Run: `node -e "process.exit(0)"`
+
+Smoke test.
+
+### `build`
+
+Run: `node -e "console.log(require('path').basename(process.cwd()))"`
+In: `build`
+
+Builds through the central build directory.
+-- repo/apps/invoice-parser/main.js --
+console.log('total');
+-- repo/build/README.md --
+Central build.
+-- repo/docs/agents/monorepo.md --
+# Monorepo
+
+## Settings
+
+- mode: unixish
+- size-budget: 1500
+- tools: `node tools/monorepo/monorepo.mjs`
+
+## Do not write
+
+<!-- monorepo:deny:start -->
+- (none)
+<!-- monorepo:deny:end -->
+-- repo/libs/money/COMPSPEC.md --
+---
+name: money
+ai-policy: allow
+---
+
+## Purpose
+
+Parse and format money amounts.
+
+## Interface
+
+`parse(text)` and `format(amount)`.
+
+## Behaviour
+
+Amounts are integer cents.
+
+## Errors
+
+`parse` throws on malformed input.
+
+## Scripts
+
+### `test`
+
+Run: `node money.test.js`
+
+Runs the unit tests.
+-- repo/libs/money/money.js --
+exports.parse = (t) => Math.round(Number(t) * 100);
+exports.format = (c) => (c / 100).toFixed(2);
+-- repo/libs/money/money.test.js --
+require('assert').strictEqual(require('./money').parse('1.5'), 150);
+-- repo/specs/invoice-format/COMPSPEC.md --
+---
+name: invoice-format
+ai-policy: allow
+---
+
+## Purpose
+
+Define the invoice line format
+shared by every invoice tool.
+
+## Interface
+
+One invoice line per input line: `<sku>\t<amount>`.
+
+## Behaviour
+
+Blank lines are skipped.
+
+## Errors
+
+A line without a tab is malformed.

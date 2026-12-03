@@ -1,0 +1,5 @@
+interface:
+  display_name: "Monorepo Audit"
+  short_description: "Audit components against the mode's rules"
+policy:
+  allow_implicit_invocation: false

@@ -1,0 +1,99 @@
+-- args --
+audit
+-- exit --
+1
+-- stdout --
+.	ai-policy	.claude/settings.json out of date, run sync
+.	ai-policy	docs/agents/monorepo.md out of date, run sync
+.	supervision	COMPONENTS.md out of date, run sync
+big	runnable	no test script
+big	runnable	script build has no Run:
+big	small	size 4 over budget 3
+big	spec	ai-policy must be allow or deny, not maybe
+big	spec	missing ## Errors
+big	spec	nowhere is not a component
+big/inner	flat	nested inside big
+big/inner	small	size 5 over budget 3
+big/inner	spec	front-matter missing name
+-- repo/big/COMPSPEC.md --
+---
+name: big
+ai-policy: maybe
+consumes: [nowhere]
+generated: ["gen/**"]
+---
+
+## Purpose
+
+Do too much.
+
+## Interface
+
+Many things.
+
+## Behaviour
+
+Grows.
+
+## Scripts
+
+### `build`
+
+Builds nothing.
+-- repo/big/a.js --
+1
+2
+3
+4
+-- repo/big/gen/out.js --
+1
+2
+3
+4
+-- repo/big/inner/COMPSPEC.md --
+---
+ai-policy: deny
+---
+
+## Purpose
+
+Hide inside big.
+
+## Interface
+
+None.
+
+## Behaviour
+
+None.
+
+## Errors
+
+None.
+
+## Scripts
+
+### `test`
+
+Run: `true`
+
+Nothing.
+-- repo/big/inner/x.js --
+1
+2
+3
+4
+5
+-- repo/big/tests/a.test.js --
+1
+2
+3
+4
+-- repo/docs/agents/monorepo.md --
+# Monorepo
+
+## Settings
+
+- mode: unixish
+- size-budget: 3
+- tools: `node tools/monorepo/monorepo.mjs`

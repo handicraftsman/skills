@@ -1,0 +1,7 @@
+-- args --
+list
+-- exit --
+2
+-- stdout --
+-- repo/README.md --
+Not a monorepo.
