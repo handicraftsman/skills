@@ -20,5 +20,5 @@ npx skills@latest add handicraftsman/skills --skill=<name>
 - **[monorepo-new-component](./monorepo-new-component/SKILL.md)**: Add a component to a monorepo spec first, building a new job afresh instead of growing an existing component.
 - **[monorepo-audit](./monorepo-audit/SKILL.md)**: Audit every component of a monorepo against its mode's rules, then fix the findings one at a time. User-invoked.
 - **[setup-tigerstyle](./setup-tigerstyle/SKILL.md)**: Opt a work repo, or some of its paths or monorepo components, into TigerStyle coding rules, with per-path overrides. User-invoked.
-- **[tigerstyle](./tigerstyle/SKILL.md)**: Write and review code to TigerStyle and NASA's Power of Ten, with examples for C, C++, Zig, Rust, Go, Java and TypeScript.
+- **[tigerstyle](./tigerstyle/SKILL.md)**: Write and review code to TigerStyle and NASA's Power of Ten, with examples for C, C++, Zig, Rust, Go, Java, TypeScript and Erlang.
 - **[perfect-docs](./perfect-docs/SKILL.md)**: The target state for a library's docs site: quick starts, Learn, Guides and Reference, one home per fact, concepts in learning-graph order, every code example checked against the source, every export covered, rigorous cross-links and redirects.

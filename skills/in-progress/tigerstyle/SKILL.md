@@ -40,6 +40,7 @@ Before writing, read the language file for the code you are about to touch. It h
 | Go | [go.md](go.md) | Other GC'd languages with value types |
 | Java | [java.md](java.md) | Kotlin, C#, Scala |
 | TypeScript | [typescript.md](typescript.md) | JavaScript, Python, Ruby, Lua |
+| Erlang | [erlang.md](erlang.md) | Elixir, Gleam, other BEAM languages |
 
 Test code is in scope; inside test setup, `static-allocation` and `bounded-loops` are relaxed so fixtures can be built freely.
 
