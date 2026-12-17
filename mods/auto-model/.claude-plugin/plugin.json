@@ -1,0 +1,5 @@
+{
+  "name": "metaskills",
+  "description": "Picks haiku, sonnet or opus for each new thread. Linked into a harness by scripts/link-skills; the shipped plugin loads the same files.",
+  "types": "./types/index.d.ts"
+}

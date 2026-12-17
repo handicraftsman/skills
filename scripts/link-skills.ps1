@@ -5,8 +5,8 @@ $ErrorActionPreference = 'Stop'
 # It is not a supported installer. Modifications to it, or requests for
 # modifications, will not be approved.
 #
-# PowerShell port of link-skills.sh. Links all skills in the repository into
-# the local skill directories used by each agent harness:
+# PowerShell port of link-skills.sh. Links all skills in the repository, and
+# the Claude Code mod despite the name, into the local skill directories used by each agent harness:
 #   - ~/.claude/skills: Claude Code
 #   - ~/.agents/skills: Codex and other Agent Skills-compatible harnesses
 # Each entry is a symlink into this repo, so a `git pull` is all that's needed
@@ -57,3 +57,16 @@ foreach ($dest in $dests) {
     Write-Output "linked $($skill.Name) -> $($skill.FullName) ($dest)"
   }
 }
+
+# The auto-model mod. Claude Code loads a folder under ~/.claude/skills that has
+# a plugin manifest as a plugin. The whole folder is linked, because Claude Code
+# refuses code that a link inside a plugin leads out to. Don't also install the
+# metaskills plugin, or the mod runs twice.
+$mod = Join-Path $repo 'mods/auto-model'
+$target = Join-Path $HOME '.claude/skills/metaskills'
+$existing = Get-Item -LiteralPath $target -Force -ErrorAction SilentlyContinue
+if ($existing) {
+  if ($existing.LinkType) { $existing.Delete() } else { Remove-Item -LiteralPath $target -Recurse -Force }
+}
+New-Item -ItemType SymbolicLink -Path $target -Target $mod | Out-Null
+Write-Output "linked mod metaskills -> $mod ($target)"

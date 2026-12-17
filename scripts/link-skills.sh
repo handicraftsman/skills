@@ -5,8 +5,8 @@ set -euo pipefail
 # It is not a supported installer. Modifications to it, or requests for
 # modifications, will not be approved.
 #
-# Links all skills in the repository into the local skill directories used by
-# each agent harness:
+# Links all skills in the repository, and the Claude Code mod despite the name,
+# into the local skill directories used by each agent harness:
 #   - ~/.claude/skills: Claude Code
 #   - ~/.agents/skills: Codex and other Agent Skills-compatible harnesses
 # Each entry is a symlink into this repo, so a `git pull` is all that's needed
@@ -60,3 +60,15 @@ for DEST in "${DESTS[@]}"; do
     echo "linked $name -> $src ($DEST)"
   done
 done
+
+# The auto-model mod. Claude Code loads a folder under ~/.claude/skills that has
+# a plugin manifest as a plugin. The whole folder is linked, because Claude Code
+# refuses code that a link inside a plugin leads out to. Don't also install the
+# metaskills plugin, or the mod runs twice.
+MOD="$REPO/mods/auto-model"
+target="$HOME/.claude/skills/metaskills"
+if [ -e "$target" ] && [ ! -L "$target" ]; then
+  rm -rf "$target"
+fi
+ln -sfn "$MOD" "$target"
+echo "linked mod metaskills -> $MOD ($target)"
