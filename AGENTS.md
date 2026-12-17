@@ -9,6 +9,8 @@ Skills are organized into bucket folders under `skills/`:
 
 Every skill in `engineering/` or `productivity/` (the **promoted** buckets) must have a reference in the top-level `README.md` and an entry in `.claude-plugin/plugin.json`'s `skills` array (the Claude Code plugin ships exactly the promoted set plus `custom/`). Skills in `custom/` need the same `README.md` reference and `plugin.json` entry, but no docs page. The pages already under `docs/custom/` stay in sync with their skills. Skills in `misc/`, `in-progress/`, and `deprecated/` must not appear in either.
 
+This fork also ships a Claude Code mod in the plugin: `hooks/` and `types/`. Run `claude plugin test .` after touching either, and keep the README's Mods section in step.
+
 Install commands are copied verbatim from [.agents/install-block.md](./.agents/install-block.md). `.claude-plugin/marketplace.json` is the repo's own marketplace. Every agent, Claude Code included, installs from it: upstream's `claude-plugins-official` listing ships Matt Pocock's plugin, not this fork. Run `claude plugin validate . --strict` after touching either manifest. [ADR 0002](./.agents/adr/0002-ship-as-a-claude-code-plugin.md) records why.
 
 This fork versions independently of upstream, starting at 0.0.1. Every user-facing change adds a changeset, and merges from `mattpocock/skills` keep this fork's versions: follow [.agents/versioning.md](./.agents/versioning.md).

@@ -282,6 +282,23 @@ Skills that exist only in this fork.
 - **[memory-safety](./skills/custom/memory-safety/SKILL.md)**: Write memory- and resource-safe code where the language cannot guarantee it, and validate every change under sanitizers, Valgrind, Miri and leak assertions, with rule files for C, C++, Zig, unsafe Rust, FFI and managed-language resources.
 - **[mise](./skills/custom/mise/SKILL.md)**: Run a repo's tools and tasks through mise: pinned tools via `mise x --`, existing tasks via `mise run`, new tools via `mise use`.
 
+## Mods
+
+**auto-model** (Claude Code plugin only, on by default) picks the model for each new thread. Haiku rates your first prompt, and the thread runs on the matching model and effort:
+
+| Tier     | Model and effort | For                                                                    |
+| -------- | ---------------- | ---------------------------------------------------------------------- |
+| quick    | haiku, low       | questions, lookups, trivial edits, running a known command             |
+| standard | sonnet, medium   | well-specified coding, known-cause bugs, tests, scoped changes         |
+| complex  | opus, medium     | multi-file features, refactors, planning                               |
+| deep     | opus, high       | unknown-cause bugs, architecture, security or correctness review       |
+
+The pick holds for the whole thread, because switching mid-thread drops the prompt cache. When a later prompt needs a different model (any tier higher, or two lower), self-contained work goes to a subagent on that model. Otherwise you are asked whether to continue or stop and start a new chat. A dim `auto:` line above the prompt shows the thread's model. `/model` releases it.
+
+`/auto-model` shows the status. `/auto-model off` stops routing new threads, `/auto-model ask off` stops the question, and `/auto-model delegate off` stops the automatic subagents. It needs a Claude Code version with function hooks, and it does nothing in `claude -p` or SDK sessions.
+
+The idea comes from [danniely/claude-auto-model](https://github.com/danniely/claude-auto-model).
+
 ## Credits
 
 Almost all of these skills, and the thinking behind them, are by [Matt Pocock](https://www.aihero.dev). The original lives at [github.com/mattpocock/skills](https://github.com/mattpocock/skills); go there for upstream releases, issues and discussions about the original skills. This fork keeps his [MIT license](./LICENSE).
