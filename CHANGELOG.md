@@ -2,6 +2,12 @@
 
 Versioned independently of [mattpocock/skills](https://github.com/mattpocock/skills), whose changelog covers everything before this fork (upstream 1.3.2). Versioning rules live in [.agents/versioning.md](./.agents/versioning.md).
 
+## 0.0.3
+
+### Patch Changes
+
+- 18ed1eb: Add the `auto-model` Claude Code mod: Haiku picks haiku, sonnet or opus for each new thread and keeps it for the whole thread. Later prompts that need a different model go to a subagent, or ask whether to start a new chat. Turn it off with `/auto-model off`.
+
 ## 0.0.2
 
 ### Patch Changes
