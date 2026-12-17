@@ -74,13 +74,14 @@ In VS Code, run **Chat: Install Plugin From Source** and enter `https://github.c
 
 ## Gemini CLI
 
-Gemini doesn't read `.claude-plugin`, and `--path` takes one bucket. One install per promoted bucket gives exactly the promoted set (27 skills, verified 2026-10-07).
+Gemini doesn't read `.claude-plugin`, and `--path` takes one bucket. One install per shipped bucket gives exactly the plugin's set.
 
 <canonical-block name="gemini">
 
 ```bash
 gemini skills install https://github.com/handicraftsman/skills.git --path skills/engineering
 gemini skills install https://github.com/handicraftsman/skills.git --path skills/productivity
+gemini skills install https://github.com/handicraftsman/skills.git --path skills/custom
 ```
 
 Re-run both commands to update.

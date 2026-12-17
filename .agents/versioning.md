@@ -24,7 +24,7 @@ One or two sentences, user-facing, naming the skill in backticks.
 Pick the bump against the fork's own version, while it is below 1.0.0:
 
 - **patch**: fixes, wording, new skills outside the promoted buckets, docs.
-- **minor**: a new promoted skill, new behaviour in a promoted skill, or anything that breaks a user's habits: a rename, a removal, a changed file a setup skill writes.
+- **minor**: a new promoted or `custom/` skill, new behaviour in one, or anything that breaks a user's habits: a rename, a removal, a changed file a setup skill writes.
 - **major**: only when the user asks for 1.0.0 or later.
 
 Repo-internal changes (`.agents/`, CI, scripts nobody installs) need no changeset.

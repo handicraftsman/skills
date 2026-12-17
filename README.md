@@ -4,7 +4,7 @@
 
 handicraftsman's kitchen-sink fork of [Matt Pocock's skills](https://github.com/mattpocock/skills): agent skills for real engineering, not vibe coding. This is not a tidy fork that tracks upstream with a few patches. It piles on whatever skills its author finds useful (setup flows, formal proofs, benchmarks, memory safety, monorepos and more), so expect a much bigger and more opinionated set than upstream ships. It ships as the `metaskills` plugin from the `handicraftsman-skills` marketplace and is versioned independently of upstream (see [CHANGELOG.md](./CHANGELOG.md)).
 
-The fork adds Home Repos and Guild Repos ([`setup-home-repo`](./skills/engineering/setup-home-repo/SKILL.md), [`setup-guild-repo`](./skills/engineering/setup-guild-repo/SKILL.md)), Forgejo issue trackers, PowerShell ports of the scripts, and renames `setup-matt-pocock-skills` to [`setup-work-repo`](./skills/engineering/setup-work-repo/SKILL.md) and `ask-matt` to [`metaskills-help`](./skills/engineering/metaskills-help/SKILL.md). Upstream changes are merged in regularly.
+The fork adds Home Repos and Guild Repos ([`setup-home-repo`](./skills/custom/setup-home-repo/SKILL.md), [`setup-guild-repo`](./skills/custom/setup-guild-repo/SKILL.md)), Forgejo issue trackers, PowerShell ports of the scripts, and renames `setup-matt-pocock-skills` to [`setup-work-repo`](./skills/engineering/setup-work-repo/SKILL.md) and `ask-matt` to [`metaskills-help`](./skills/engineering/metaskills-help/SKILL.md). Upstream changes are merged in regularly.
 
 Developing real applications is hard. Approaches like GSD, BMAD, and Spec-Kit try to help by owning the process. But while doing so, they take away your control and make bugs in the process hard to resolve.
 
@@ -68,6 +68,7 @@ In VS Code, run **Chat: Install Plugin From Source** and enter `https://github.c
 ```bash
 gemini skills install https://github.com/handicraftsman/skills.git --path skills/engineering
 gemini skills install https://github.com/handicraftsman/skills.git --path skills/productivity
+gemini skills install https://github.com/handicraftsman/skills.git --path skills/custom
 ```
 
 Re-run both commands to update.
@@ -229,7 +230,6 @@ Skills I use daily for code work.
 **Model-invoked**
 
 - **[setup-work-repo](./skills/engineering/setup-work-repo/SKILL.md)**: Configure this repo as a work repo for the engineering skills (issue tracker, triage labels, domain doc layout). Run once per repo before using the other engineering skills.
-- **[setup-home-repo](./skills/engineering/setup-home-repo/SKILL.md)**: Set up a Home Repo for an effort (one person, teams, a sub-project, a cross-product effort, or any mix) that holds its shared skills, AGENTS.md, config files and optional issue tracker, or join one by choosing your roles and work repos.
 - **[prototype](./skills/engineering/prototype/SKILL.md)**: Build a throwaway prototype to answer a design question, either a single shareable HTML file for state/logic questions, or several radically different UI variations toggleable from one route.
 - **[diagnosing-bugs](./skills/engineering/diagnosing-bugs/SKILL.md)**: Disciplined diagnosis loop for hard bugs and performance regressions: build a feedback loop that goes red on this bug → minimise → hypothesise → instrument → fix → regression-test.
 - **[research](./skills/engineering/research/SKILL.md)**: Investigate a question against high-trust primary sources and capture the findings as a cited Markdown file in the repo, run as a background agent.
@@ -239,7 +239,6 @@ Skills I use daily for code work.
 - **[code-review](./skills/engineering/code-review/SKILL.md)**: Two-axis review of the diff since a fixed point: **Standards** (does it follow the repo's coding standards, plus a Fowler smell baseline?) and **Spec** (does it faithfully implement the originating issue/spec?), run as parallel sub-agents so neither pollutes the other.
 - **[pr](./skills/engineering/pr/SKILL.md)**: The shape a pull request body should take: a summary as the smallest visual that makes the change clear, before/after evidence that it works, and a merge-danger call (one-way or two-way door, plus blast radius).
 - **[wizard](./skills/engineering/wizard/SKILL.md)**: Generate an interactive wizard (bash and PowerShell 7) that walks a human through steps only they can perform: provisioning infrastructure, setting up credentials or CI secrets, walking an unfamiliar third-party dashboard, or running a one-off migration or cutover.
-- **[setup-guild-repo](./skills/engineering/setup-guild-repo/SKILL.md)**: Set up a Guild Repo, a monorepo holding an org's Home Repos and work repos as directories under one guild issue tracker, or join one by finding your place in its org and choosing your Home Repos.
 
 ### Productivity
 
@@ -257,6 +256,31 @@ General workflow tools, not code-specific.
 
 - **[grilling](./skills/productivity/grilling/SKILL.md)**: Interview the user relentlessly about a plan, decision, or idea until every branch of the design tree is resolved. The reusable interview primitive behind `grill-me`, `grill-with-docs`, `triage`, `wayfinder` and `improve-codebase-architecture`.
 - **[writing-for-agents](./skills/productivity/writing-for-agents/SKILL.md)**: Writing documents for agents: skills, AGENTS.md/CLAUDE.md, and any doc an agent reaches by a pointer.
+
+### Custom
+
+Skills that exist only in this fork.
+
+**User-invoked**
+
+- **[guided-setup](./skills/custom/guided-setup/SKILL.md)**: Learn what you want to do in this workspace, then configure it by running the setup and monorepo skills in order, after you confirm the plan.
+- **[monorepo-audit](./skills/custom/monorepo-audit/SKILL.md)**: Audit every component of a monorepo against its mode's rules, then fix the findings one at a time.
+
+**Model-invoked**
+
+- **[setup-home-repo](./skills/custom/setup-home-repo/SKILL.md)**: Set up a Home Repo for an effort (one person, teams, a sub-project, a cross-product effort, or any mix) that holds its shared skills, AGENTS.md, config files and optional issue tracker, or join one by choosing your roles and work repos.
+- **[setup-guild-repo](./skills/custom/setup-guild-repo/SKILL.md)**: Set up a Guild Repo, a monorepo holding an org's Home Repos and work repos as directories under one guild issue tracker, or join one by finding your place in its org and choosing your Home Repos.
+- **[setup-monorepo](./skills/custom/setup-monorepo/SKILL.md)**: Turn a work repo into a monorepo of small components, each with a `COMPSPEC.md`, run under a mode's rules (unixish first), or upgrade one already set up.
+- **[monorepo-new-component](./skills/custom/monorepo-new-component/SKILL.md)**: Add a component to a monorepo spec first, building a new job afresh instead of growing an existing component.
+- **[setup-tigerstyle](./skills/custom/setup-tigerstyle/SKILL.md)**: Opt a work repo, or some of its paths or monorepo components, into TigerStyle coding rules, with per-path overrides.
+- **[tigerstyle](./skills/custom/tigerstyle/SKILL.md)**: Write and review code to TigerStyle and NASA's Power of Ten, with examples for C, C++, Zig, Rust, Go, Java, TypeScript and Erlang.
+- **[setup-bench-driven-dev](./skills/custom/setup-bench-driven-dev/SKILL.md)**: Opt a work repo, or some of its paths or monorepo components, into bench-driven development, with per-path thresholds, gates and critical paths.
+- **[bench-driven-dev](./skills/custom/bench-driven-dev/SKILL.md)**: Bench every change to benchmarked code against a fresh, interleaved baseline, running only the benchmarks that cover the change, and log each iteration for the PR.
+- **[setup-proof-driven-dev](./skills/custom/setup-proof-driven-dev/SKILL.md)**: Opt a work repo, or some of its paths or monorepo components, into proof-driven development, choosing the proof level and verifier per component.
+- **[proof-driven-dev](./skills/custom/proof-driven-dev/SKILL.md)**: Specify first, then implement and formally prove every change to in-scope code, gated on a clean verifier run with no unapproved escape hatches or spec weakening, with verifier files for Verus, Dafny, Frama-C, SPARK, Lean 4 and TLA+.
+- **[setup-memory-safety](./skills/custom/setup-memory-safety/SKILL.md)**: Opt a work repo, or some of its paths or monorepo components, into memory- and resource-safety rules, proposing and proving the sanitizer, Valgrind, Miri and leak-assertion checks per component.
+- **[memory-safety](./skills/custom/memory-safety/SKILL.md)**: Write memory- and resource-safe code where the language cannot guarantee it, and validate every change under sanitizers, Valgrind, Miri and leak assertions, with rule files for C, C++, Zig, unsafe Rust, FFI and managed-language resources.
+- **[mise](./skills/custom/mise/SKILL.md)**: Run a repo's tools and tasks through mise: pinned tools via `mise x --`, existing tasks via `mise run`, new tools via `mise use`.
 
 ## Credits
 

@@ -92,6 +92,15 @@ Off the main flow entirely.
 - **`/teach`**: learn a concept over multiple sessions, using the current directory as a stateful workspace.
 - **`/writing-for-agents`** is the reference for writing documents agents consume: skills, AGENTS.md, pointed-at docs.
 
+## Fork extras
+
+Skills that exist only in this fork. Home and Guild Repo setup is under Precondition.
+
+- **`/guided-setup`** asks what you want to do in this workspace, then runs the setup and monorepo skills in order once you confirm the plan. Start here when you don't know which of the setups below you want.
+- **Monorepo of components**: **`/setup-monorepo`** turns a work repo into one, **`/monorepo-new-component`** adds a component spec first, and **`/monorepo-audit`** checks every component against its mode's rules.
+- **Opt-in coding disciplines**, each a setup skill that picks the paths and a model-invoked skill that then applies to them: **`/setup-tigerstyle`** with **`/tigerstyle`**, **`/setup-bench-driven-dev`** with **`/bench-driven-dev`**, **`/setup-proof-driven-dev`** with **`/proof-driven-dev`**, and **`/setup-memory-safety`** with **`/memory-safety`**.
+- **`/mise`** runs a repo's tools and tasks through mise.
+
 ## Precondition
 
 **`/setup-work-repo`**: run before your first engineering flow to configure the issue tracker, triage labels, and doc layout the other skills assume. Custom issue trackers also work.

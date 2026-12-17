@@ -126,7 +126,7 @@ For "other" issue trackers, write `docs/agents/issue-tracker.md` from scratch us
 `/setup-home-repo` and `/setup-guild-repo` write files this skill also touches. Honor what they chose:
 
 - **Keep an existing tracker.** When `docs/agents/issue-tracker.md` already exists, whichever setup skill wrote it, recommend keeping it and skip Section A. Rewrite it only when the user asks to switch, and then keep its `## Repo tags` section.
-- **In a Home Repo**, the tracker is the effort tracker. Never offer the **Home Repo** option for the Home Repo itself. When Section A writes or switches a tracker here, also run the Choose and Apply steps of [setup-home-repo's REPO-TAGS.md](../setup-home-repo/REPO-TAGS.md) with `repo:` tags (plus `home:` in a guild tracker).
+- **In a Home Repo**, the tracker is the effort tracker. Never offer the **Home Repo** option for the Home Repo itself. When Section A writes or switches a tracker here, also run the Choose and Apply steps of `REPO-TAGS.md` in the `setup-home-repo` skill with `repo:` tags (plus `home:` in a guild tracker).
 - **Inside a Guild Repo**, this repo is a directory of the guild's git history: never `git init` or add a remote, and run tracker commands against the guild's remote or the tracker's own repo.
 - **Leave their sections alone.** Edit only the `## Agent skills` block; never touch a `## Config` or `## Guild` section in the same file.
 

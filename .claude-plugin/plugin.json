@@ -1,7 +1,7 @@
 {
   "name": "metaskills",
   "displayName": "metaskills (handicraftsman's fork)",
-  "version": "0.0.1",
+  "version": "0.0.2",
   "description": "handicraftsman's fork of Matt Pocock's agent skills for real engineering: grilling, spec/ticket flows, TDD, code review, domain modelling and more. Plug-and-play, not vibe coding.",
   "author": {
     "name": "Matt Pocock",
@@ -26,8 +26,6 @@
     "./skills/engineering/triage",
     "./skills/engineering/improve-codebase-architecture",
     "./skills/engineering/setup-work-repo",
-    "./skills/engineering/setup-home-repo",
-    "./skills/engineering/setup-guild-repo",
     "./skills/engineering/tdd",
     "./skills/engineering/to-spec",
     "./skills/engineering/to-tickets",
@@ -48,6 +46,21 @@
     "./skills/productivity/teach",
     "./skills/productivity/to-questionnaire",
     "./skills/productivity/wait-what",
-    "./skills/productivity/writing-for-agents"
+    "./skills/productivity/writing-for-agents",
+    "./skills/custom/setup-home-repo",
+    "./skills/custom/setup-guild-repo",
+    "./skills/custom/guided-setup",
+    "./skills/custom/setup-monorepo",
+    "./skills/custom/monorepo-new-component",
+    "./skills/custom/monorepo-audit",
+    "./skills/custom/setup-tigerstyle",
+    "./skills/custom/tigerstyle",
+    "./skills/custom/setup-bench-driven-dev",
+    "./skills/custom/bench-driven-dev",
+    "./skills/custom/setup-proof-driven-dev",
+    "./skills/custom/proof-driven-dev",
+    "./skills/custom/setup-memory-safety",
+    "./skills/custom/memory-safety",
+    "./skills/custom/mise"
   ]
 }
