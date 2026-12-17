@@ -15,7 +15,7 @@ npx skills@latest add handicraftsman/skills --skill=<name>
 - **[claude-handoff](./claude-handoff/SKILL.md)**: Hand the current conversation off to a fresh background agent that picks up the work immediately, seeded with a handoff summary via `claude --bg`. User-invoked.
 - **[setup-ts-deep-modules](./setup-ts-deep-modules/SKILL.md)**: Wire dependency-cruiser into a TypeScript repo so each package is a deep module: implementation hidden in subfolders, reachable only through its entry-point files, tests exercising it through those.
 - **[software-factory](./software-factory/SKILL.md)**: Shared language for designing a software factory: the tasks it runs and the services it plugs into. Call it alongside a grilling session. User-invoked.
-- **[chief-of-staff](./chief-of-staff/SKILL.md)**: Delegate the work to fresh subagents and remember what it taught you in a dated wiki, so the next session picks up the thread. User-invoked.
+- **[ea](./ea/SKILL.md)**: Your executive assistant: hand it anything, it remembers what it learns, and you never manage its context. User-invoked.
 - **[setup-monorepo](./setup-monorepo/SKILL.md)**: Turn a work repo into a monorepo of small components, each with a `COMPSPEC.md`, run under a mode's rules (unixish first), or upgrade one already set up.
 - **[monorepo-new-component](./monorepo-new-component/SKILL.md)**: Add a component to a monorepo spec first, building a new job afresh instead of growing an existing component.
 - **[monorepo-audit](./monorepo-audit/SKILL.md)**: Audit every component of a monorepo against its mode's rules, then fix the findings one at a time. User-invoked.

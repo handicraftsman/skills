@@ -23,7 +23,7 @@ Done when the tracker and its repo tags are chosen, and for GitHub, GitLab or Fo
 
 ## Apply
 
-1. Write `docs/agents/issue-tracker.md` in the Home Repo from the matching seed template: [issue-tracker-github.md](issue-tracker-github.md), [issue-tracker-gitlab.md](issue-tracker-gitlab.md), [issue-tracker-forgejo.md](issue-tracker-forgejo.md) or [issue-tracker-local.md](issue-tracker-local.md). For **Other**, write it from scratch using the user's description. Leave the GitHub, GitLab and Forgejo templates' "PRs as a request surface" flag off, and don't raise it. When only the repo tags were chosen in this run, keep the existing file and skip to step 2.
+1. Write `docs/agents/issue-tracker.md` in the Home Repo from the matching seed template: [issue-tracker-github.md](issue-tracker-github.md), [issue-tracker-gitlab.md](issue-tracker-gitlab.md), [issue-tracker-forgejo.md](issue-tracker-forgejo.md) or [issue-tracker-local.md](issue-tracker-local.md). For **Other**, write it from scratch using the user's description. Leave the GitHub, GitLab and Forgejo templates' "PRs as a request surface" flag off. When only the repo tags were chosen in this run, keep the existing file and skip to step 2.
 2. Run the Apply step of [REPO-TAGS.md](REPO-TAGS.md).
 3. Add this block to the Home Repo's AGENTS.md, or update it in place when an `## Agent skills` block already exists:
 

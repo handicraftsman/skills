@@ -83,6 +83,14 @@ npx skills@latest add handicraftsman/skills -a <agent>  # cursor, opencode, devi
 
 When the installer asks which skills to take, include `setup-work-repo`. To update, run `npx skills@latest update`, and re-run `add` to pick up new skills.
 
+To install one skill exactly as it was at a commit, pin the installer and use the full SHA:
+
+```bash
+npx skills@1.10.1 add https://github.com/handicraftsman/skills/tree/<full-sha>/skills/engineering/domain-modeling --copy
+```
+
+`skills-lock.json` records the commit it came from.
+
 </details>
 
 ### 2. Run `/setup-work-repo`

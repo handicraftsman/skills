@@ -22,7 +22,7 @@ Done when the tracker, its URL when it has one, and its repo tags are chosen.
 
 ## Apply
 
-1. Write `docs/agents/issue-tracker.md` at the guild root from the matching seed template: [issue-tracker-github.md](issue-tracker-github.md), [issue-tracker-gitlab.md](issue-tracker-gitlab.md), [issue-tracker-forgejo.md](issue-tracker-forgejo.md) or [issue-tracker-local.md](issue-tracker-local.md). For **Other**, write it from scratch using the user's description. When the tracker lives outside the monorepo, name its repo in every command (for example `gh issue create -R <owner>/<repo>`). Leave the GitHub, GitLab and Forgejo templates' "PRs as a request surface" flag off, and don't raise it.
+1. Write `docs/agents/issue-tracker.md` at the guild root from the matching seed template: [issue-tracker-github.md](issue-tracker-github.md), [issue-tracker-gitlab.md](issue-tracker-gitlab.md), [issue-tracker-forgejo.md](issue-tracker-forgejo.md) or [issue-tracker-local.md](issue-tracker-local.md). For **Other**, write it from scratch using the user's description. When the tracker lives outside the monorepo, name its repo in every command (for example `gh issue create -R <owner>/<repo>`). Leave the GitHub, GitLab and Forgejo templates' "PRs as a request surface" flag off.
 2. Run the Apply step of [REPO-TAGS.md](REPO-TAGS.md).
 3. Add this block to the root AGENTS.md, or update it in place when an `## Agent skills` block already exists:
 

@@ -43,4 +43,4 @@ Used by `/wayfinder`. The **map** is a single issue with **child** issues as tic
 - **Blocking**: Forgejo's **native issue dependencies**: `fj issue depend add <child> <blocker>`. A ticket is unblocked when every dependency is closed.
 - **Frontier query**: `fj issue search --labels "wayfinder:<type>" --state open --all` for each type, keeping issues whose body says `Part of #<map>`; drop any with an open dependency (`fj issue depend list <n>`) or an assignee; first in map order wins.
 - **Claim**: `fj issue assign <n> <username>`, with the username from `fj whoami`, as the session's first write.
-- **Resolve**: `fj issue close <n> --with-msg "<answer>"`, then append a context pointer (gist + link) to the map's Decisions-so-far.
+- **Resolve**: `fj issue close <n> --with-msg "<answer>"`, then add a context pointer (gist + link) under the map's `## Decisions so far` heading.
